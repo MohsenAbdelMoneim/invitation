@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوة زفاف محمود وبسمة | الجمدان كله</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Cairo', sans-serif;
+    background: #000;
+    overflow: hidden;
+    touch-action: manipulation;
+}
+
+.font-serif { font-family: 'Amiri', serif; }
+
+/* LOADER */
+#loader {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s ease;
+}
+
+.gold-pulse {
+    animation: pulse 1.6s infinite;
+    text-shadow: 0 0 35px #d4af37;
+}
+
+@keyframes pulse {
+    0%,100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.08); opacity: 0.6; }
+}
+
+.glass {
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.gold-text {
+    background: linear-gradient(to right,#d4af37,#fff3a0,#d4af37);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* MAIN */
+.fade-in {
+    animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(25px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+/* IMAGE GLOW */
+.img-glow {
+    box-shadow: 0 0 25px rgba(212,175,55,0.25);
+}
+</style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen bg-black">
+
+<!-- LOADER -->
+<div id="loader">
+
+    <div class="text-7xl mb-6 gold-pulse">💍</div>
+
+    <h2 class="gold-text font-serif text-4xl mb-10">
+        محمود & بسمة
+    </h2>
+
+    <button onclick="startExperience()"
+    class="px-10 py-4 rounded-full border-2 border-[#d4af37] text-[#d4af37] font-bold hover:bg-[#d4af37] hover:text-black transition active:scale-95">
+        إضغط لفتح الدعوة ✉️
+    </button>
+
+</div>
+
+<!-- MAIN -->
+<div id="main-content" class="hidden opacity-0 w-full max-w-md px-4">
+
+<div class="glass rounded-[3.5rem] p-8 text-center text-white fade-in">
+
+<!-- IMAGE -->
+<div class="relative w-40 h-40 mx-auto mb-6">
+
+<div class="absolute inset-0 rounded-full border-2 border-dashed border-[#d4af37] animate-spin"></div>
+
+<img src="WhatsApp Image 2026-04-21 at 11.28.48 PM (1).jpeg"
+class="w-full h-full object-cover rounded-full p-2 img-glow"
+onerror="this.src='https://via.placeholder.com/300'">
+
+</div>
+
+<p class="gold-text font-serif text-2xl">يتشرف محمود & بسمة</p>
+<h1 class="text-5xl font-serif my-4">محمود & بسمة</h1>
+
+<!-- TIMER -->
+<div class="grid grid-cols-4 gap-2 mb-10">
+
+<div><span id="days" class="text-xl">00</span><br><span class="text-xs text-gray-500">يوم</span></div>
+<div><span id="hours" class="text-xl">00</span><br><span class="text-xs text-gray-500">ساعة</span></div>
+<div><span id="minutes" class="text-xl">00</span><br><span class="text-xs text-gray-500">دقيقة</span></div>
+<div><span id="seconds" class="text-xl text-[#d4af37]">00</span><br><span class="text-xs text-gray-500">ثانية</span></div>
+
+</div>
+
+<!-- INFO -->
+<div class="bg-black/40 p-6 rounded-2xl mb-6 text-sm">
+<p>📅 14 مايو 2026</p>
+<p>⏰ 6:00 مساءً</p>
+<p class="text-[#d4af37] font-bold mt-2">📍 قاعة مارسيليا</p>
+</div>
+
+<a href="https://share.google/QrmQv7kb28BTDuKmR"
+target="_blank"
+class="block py-4 rounded-2xl bg-gradient-to-r from-[#d4af37] to-[#aa771c] text-black font-bold active:scale-95">
+لوكيشن 📍
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+// START
+function startExperience(){
+
+if(navigator.vibrate){
+    navigator.vibrate(150);
+}
+
+const loader = document.getElementById("loader");
+
+loader.style.opacity = "0";
+
+setTimeout(()=>{
+
+loader.style.display = "none";
+
+const main = document.getElementById("main-content");
+main.classList.remove("hidden");
+
+setTimeout(()=> main.style.opacity="1",100);
+
+fire();
+
+},800);
+
+}
+
+// CONFETTI
+function fire(){
+const end = Date.now() + 2500;
+
+(function frame(){
+confetti({
+particleCount: 5,
+spread: 70,
+origin: { x: 0.2, y: 0.7 },
+colors: ['#d4af37','#fff']
+});
+
+confetti({
+particleCount: 5,
+spread: 70,
+origin: { x: 0.8, y: 0.7 },
+colors: ['#d4af37','#fff']
+});
+
+if(Date.now() < end){
+requestAnimationFrame(frame);
+}
+
+})();
+}
+
+// TIMER
+const target = new Date("May 14, 2026 18:00:00").getTime();
+
+setInterval(()=>{
+
+let diff = target - Date.now();
+if(diff < 0) diff = 0;
+
+document.getElementById("days").innerText = String(Math.floor(diff/(1000*60*60*24))).padStart(2,'0');
+document.getElementById("hours").innerText = String(Math.floor((diff%(1000*60*60*24))/(1000*60*60))).padStart(2,'0');
+document.getElementById("minutes").innerText = String(Math.floor((diff%(1000*60*60))/(1000*60))).padStart(2,'0');
+document.getElementById("seconds").innerText = String(Math.floor((diff%(1000*60))/1000)).padStart(2,'0');
+
+},1000);
+
+</script>
+
+</body>
+</html>
